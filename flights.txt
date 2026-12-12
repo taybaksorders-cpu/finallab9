@@ -1,0 +1,20 @@
+Cleveland   OC415
+Minneapolis OC415
+Cleveland   OC609
+Chicago OC609
+Cleveland   OC169
+Atlanta OC169
+Atlanta OC477
+Chicago OC477
+Atlanta OC531
+San Francisco   OC531
+Chicago OC865
+San Francisco   OC865
+Denver  OC421
+Chicago OC421
+Minneapolis OC513
+Chicago OC513
+Minneapolis OC834
+Denver  OC834
+Denver  OC956
+San Francisco   OC956
