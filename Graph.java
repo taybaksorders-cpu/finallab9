@@ -19,11 +19,19 @@ public class Graph{
     public void addEdge(Vertex source, Vertex destination, String label){
         Edge newEdge = new Edge(source, destination, label);
         for (SimpleEntry<Vertex, ArrayList<Edge>> entry : graph){
-            if (entry.getKey().equals(source) || entry.getKey().equals(destination)){
+            if (entry.getKey().equals(source)){
                 entry.getValue().add(newEdge);
             }
         }
     }
+
+
+    public SimpleEntry<Vertex, ArrayList<Edge>> get(int index){
+        return graph.get(index);
+    }
+
+    
+
 
     public ArrayList<Vertex> findItem(String item){
         ArrayList<Vertex> matches = new ArrayList<>();
@@ -38,7 +46,17 @@ public class Graph{
         return matches;
     }
 
-    public Integer findVertexInd(Vertex vertex){
+    public Vertex findVertex(String vName){
+        for (SimpleEntry<Vertex, ArrayList<Edge>> entry : graph){
+            if(entry.getKey().name.equals(vName)){
+                return entry.getKey();
+            }
+            
+        }
+        return null; 
+    }
+
+    public int findVertexInd(Vertex vertex){
         //if a Vertex exists return its index
         for (SimpleEntry<Vertex, ArrayList<Edge>> entry : graph){
             if (entry.getKey().equals(vertex)){
@@ -46,10 +64,10 @@ public class Graph{
             }
         }
         //if the vertex doesnt exist it will return null
-        return null;
+        return -208;
     }
     public boolean findIfEdge(Vertex source, Vertex destination){
-        //if an Edge exists return true
+        //if an Edge exists this will return true
         for (SimpleEntry<Vertex, ArrayList<Edge>> entry : graph){
             ArrayList<Edge> entryEdges = entry.getValue();
             for (Edge edge : entryEdges){
@@ -59,6 +77,16 @@ public class Graph{
             }
         }
         return false; 
+    }
+
+    public ArrayList<Edge> returnEdges(Vertex vertex){
+        //if vertex exists this will find its vertex in order to return its edges
+        int index = findVertexInd(vertex);
+        if(index!= (-208)){
+            ArrayList<Edge> edgeList = graph.get(index).getValue();
+            return edgeList;
+        }
+        return null;
     }
 
      public String findEdgeLabel(Vertex source, Vertex destination){
