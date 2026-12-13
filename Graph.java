@@ -5,7 +5,7 @@ public class Graph{
     //graph is an arraylist of entries where their key is the vertex and their value is an array list of that vertex's edges
     public ArrayList<SimpleEntry<Vertex, ArrayList<Edge>>> graph;
 
-    public Graph(ArrayList<SimpleEntry<Vertex, ArrayList<Edge>>> graph){
+    public Graph(){
         this.graph = new ArrayList<>();
     }
     public void addVertex(Vertex vertex){
