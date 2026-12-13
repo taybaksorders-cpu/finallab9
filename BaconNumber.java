@@ -23,14 +23,8 @@ public class BaconNumber {
         this.movieMap = new HashMap<String, List<String>>();
     }
 
-    public static void main(String[] args) {
-        String filename = args[0];
-        File file = new File(filename);
-
-        BaconNumber bacon = new BaconNumber();
-        Graph graph = new Graph();
-
-        try (Scanner scanner = new Scanner(file)) {
+    public void createContents(File file, BaconNumber bacon, Graph graph){
+            try (Scanner scanner = new Scanner(file)) {
             while (scanner.hasNextLine()) {
                 String line = scanner.nextLine();
                 String[] split = line.split("\t");
@@ -50,7 +44,7 @@ public class BaconNumber {
                 }
             }
         } catch (FileNotFoundException e) {
-            System.err.println("File not found: " + filename);
+            System.err.println("File not found");
         }
 
         for(Map.Entry<String, List<String>> entry : bacon.actorMap.entrySet()){
@@ -78,6 +72,17 @@ public class BaconNumber {
             }
             
         }
+
+
+    }
+
+    public static void main(String[] args) {
+        String filename = args[0];
+        File file = new File(filename);
+        BaconNumber bacon = new BaconNumber();
+        Graph graph = new Graph();
+        bacon.createContents(file, bacon, graph);
+
 
         
     }
