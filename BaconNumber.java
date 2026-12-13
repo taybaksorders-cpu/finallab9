@@ -41,12 +41,17 @@ public class BaconNumber {
                 if (!bacon.movies.contains(movieString)){
                      bacon.movies.add(movieString);
                 }
-                if (!bacon.movieMap.containsKey(movieString)) {
-                    bacon.movieMap.put(movieString, new ArrayList<>());
-                }
+
                 if (!bacon.actorMap.containsKey(actorString)) {
                     bacon.actorMap.put(actorString, new ArrayList<>());
                 }
+                bacon.actorMap.get(actorString).add(movieString);
+
+                if (!bacon.movieMap.containsKey(movieString)) {
+                    bacon.movieMap.put(movieString, new ArrayList<>());
+                }
+                bacon.movieMap.get(movieString).add(actorString);
+               
             }
         } catch (FileNotFoundException e) {
             System.err.println("File not found");
@@ -83,28 +88,30 @@ public class BaconNumber {
 
     public List<String> pathBuild(HashMap<Vertex, Edge> rawPath, Vertex goal, Vertex center){
         Edge edge = rawPath.get(goal);
+        //base case if there was only one link
         if (edge.source.equals(center)){
             this.path.add(center.name);
             this.path.add(" --> ");
             this.path.add(edge.destination.name);
         }
         else{
-        //until we get to the node which 
+        //until we get to the node which has the center as its predecessor 
         while(!edge.source.equals(center)){      
             Vertex current = edge.destination;
             String curName = current.name;
             String labelName = edge.label;
-            this.path.add(0, curName);
-            this.path.add(0, " --> ");
-            this.path.add(0, labelName);
+            this.path.add(curName);
+            this.path.add(" --> ");
+            this.path.add(labelName);
+            this.path.add(" --> ");
             Vertex predecessor = edge.source;
             edge = rawPath.get(predecessor);
         }
-        this.path.add(0, edge.destination.name);
-        this.path.add(0, " --> ");
-        this.path.add(0, edge.label);
-        this.path.add(0, " --> ");
-        this.path.add(0, edge.source.name);
+        this.path.add(edge.destination.name);
+        this.path.add(" --> ");
+        this.path.add(edge.label);
+        this.path.add(" --> ");
+        this.path.add(edge.source.name);
 
     }
         return this.path;
@@ -174,12 +181,13 @@ public class BaconNumber {
         if(bacon.graph.findVertex(centerString) == null){
             System.out.println("Center Actor Not Found in File");
         }
-        
+
         else{
 
         Vertex goal = bacon.graph.findVertex(goalString);
         Vertex center = bacon.graph.findVertex(centerString);
         bacon.findPath(center, goal);
+        bacon.printPath();
         }
 
     }
