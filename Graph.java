@@ -25,6 +25,19 @@ public class Graph{
         }
     }
 
+    public ArrayList<Vertex> findItem(String item){
+        ArrayList<Vertex> matches = new ArrayList<>();
+        for (SimpleEntry<Vertex, ArrayList<Edge>> entry : graph){
+            ArrayList<String> entryItems = entry.getKey().items;
+            for(String thisString: entryItems){
+                if (thisString.equalsIgnoreCase(item)){
+                    matches.add(entry.getKey());
+                }
+            }
+        }
+        return matches;
+    }
+
     public Integer findVertexInd(Vertex vertex){
         //if a Vertex exists return its index
         for (SimpleEntry<Vertex, ArrayList<Edge>> entry : graph){
